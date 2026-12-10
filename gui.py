@@ -4,7 +4,7 @@ gui.py
 FICHERO 4/5: todo lo gráfico del apartado 1 (matplotlib).
 
 Regla de diseño: estas funciones NO calculan nada. Reciben los resultados
-ya calculados por fisica.py y solo los dibujan. Cada función recibe un
+ya calculados por physics.py y solo los dibujan. Cada función recibe un
 `ax` (el "lienzo" donde dibujar) en vez de crear su propia figura: así el
 dashboard final del grupo (con RadioButtons) puede dibujarlas dentro de su
 ventana única, llamando a ax.clear() antes de cada una.
@@ -164,7 +164,7 @@ import matplotlib.pyplot as plt
 from matplotlib.widgets import Slider
 
 # Esta funcion tambien es nuestra: esta escrita en physics.py.
-from fisica import calcular_altitud_critica
+from physics import calcular_altitud_critica
 
 
 def dibujar_altitud_critica(ax, tiempo, altitud, altitud_critica):

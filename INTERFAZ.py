@@ -1,18 +1,18 @@
-"""Dashboard que conecta los cálculos de fisica.py con los dibujos de gui.py."""
+"""Dashboard que conecta los cálculos de physics.py con los dibujos de gui.py."""
 
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import RadioButtons, Slider
 
 import datos
-import fisica
+import physics
 import gui
 
 
 def dibujar_sistema(ax, res, estado):
     sistema = res["sistema"]
     gui.dibujar_sistema(
-        ax, sistema["b"], sistema["x"], fisica.texto_resultado(sistema)
+        ax, sistema["b"], sistema["x"], physics.texto_resultado(sistema)
     )
 
 
@@ -55,35 +55,35 @@ def calcular_resultados():
     h_km = np.asarray(datos.h, dtype=float)
     potencia = np.asarray(datos.P_rx, dtype=float)
 
-    sistema = fisica.resolver_apartado1(A=datos.A_cal, b=datos.b_cal)
-    regresion = fisica.analizar_atenuacion(t_min, potencia)
-    densidad = fisica.analizar_densidad(h_km, datos.h_tab, datos.rho_tab)
+    sistema = physics.resolver_apartado1(A=datos.A_cal, b=datos.b_cal)
+    regresion = physics.analizar_atenuacion(t_min, potencia)
+    densidad = physics.analizar_densidad(h_km, datos.h_tab, datos.rho_tab)
 
-    velocidad, aceleracion = fisica.calcular_cinematica(t_min, h_km)
+    velocidad, aceleracion = physics.calcular_cinematica(t_min, h_km)
     cinematica = {
         "t": t_min,
         "velocidad": velocidad,
         "aceleracion": aceleracion,
-        "v_exacta": fisica.velocidad_exacta(t_min),
-        "a_exacta": fisica.aceleracion_exacta(t_min),
-        "err_deriv_max": fisica.errores_derivada(t_min, h_km),
-        "err_deriv_tiempo": fisica.errores_derivada_en_el_tiempo(t_min, h_km),
-        "err_aceleracion": fisica.error_aceleracion(t_min, h_km),
-        "mejor_deriv": fisica.mejor_metodo(
-            fisica.errores_derivada(t_min, h_km)
+        "v_exacta": physics.velocidad_exacta(t_min),
+        "a_exacta": physics.aceleracion_exacta(t_min),
+        "err_deriv_max": physics.errores_derivada(t_min, h_km),
+        "err_deriv_tiempo": physics.errores_derivada_en_el_tiempo(t_min, h_km),
+        "err_aceleracion": physics.error_aceleracion(t_min, h_km),
+        "mejor_deriv": physics.mejor_metodo(
+            physics.errores_derivada(t_min, h_km)
         ),
-        "mejor_integral": fisica.mejor_metodo(
-            fisica.errores_integral(t_min, h_km)
+        "mejor_integral": physics.mejor_metodo(
+            physics.errores_integral(t_min, h_km)
         ),
-        "err_integral": fisica.errores_integral(t_min, h_km),
-        "explicacion_deriv": fisica.EXPLICACION_DERIVADA,
-        "explicacion_integral": fisica.EXPLICACION_INTEGRAL,
+        "err_integral": physics.errores_integral(t_min, h_km),
+        "explicacion_deriv": physics.EXPLICACION_DERIVADA,
+        "explicacion_integral": physics.EXPLICACION_INTEGRAL,
     }
 
-    tasa = fisica.tasa_bits(potencia)
+    tasa = physics.tasa_bits(potencia)
     volumen = {
-        "volumenes": fisica.volumen_por_metodo(t_min, tasa),
-        "volumen_final": fisica.calcular_volumen(t_min, potencia),
+        "volumenes": physics.volumen_por_metodo(t_min, tasa),
+        "volumen_final": physics.calcular_volumen(t_min, potencia),
     }
 
     return {
@@ -168,4 +168,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
