@@ -7,4 +7,4 @@
 
 · Carmen Valero Bestard
 
-· Libertad Vazquez Fernandez
+· Libertad Vázquez Fernández
