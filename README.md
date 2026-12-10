@@ -1,6 +1,10 @@
 # GRUPO 9. STARLINK
-· Ana Toharia Escardó /n
-· Candela Suarez de Andrés /n
-· Leyre Vega Almazán /n
-· Carmen Valero Bestard /n
+· Ana Toharia Escardó
+
+· Candela Suarez de Andrés
+
+· Leyre Vega Almazán
+
+· Carmen Valero Bestard
+
 · Libertad Vazquez Fernandez /n
