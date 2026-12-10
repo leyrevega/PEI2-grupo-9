@@ -2,10 +2,6 @@ os.py
 ========
 FICHERO 1/5: datos de partida del enunciado (Starlink).
 
-Aquí NO hay cálculos: solo los datos de telemetría simulados y las
-matrices de calibración. Así el resto de ficheros los importan desde un
-único sitio y, si el profesor cambia un dato, se cambia solo aquí.
-"""
 
 import numpy as np
 
